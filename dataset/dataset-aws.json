@@ -1,0 +1,27 @@
+[
+  {
+    "task": "Write a regular expression that parses an AWS ARN (for example arn:aws:iam::123456789012:role/MyRole or arn:aws:s3:::my-bucket) and extracts its parts.",
+    "format": "regex",
+    "solution_criteria": "Anchored at both ends; captures partition, service, region, account ID and resource as named groups; partition is aws, aws-cn or aws-us-gov; region and account ID may be empty (as in arn:aws:s3:::my-bucket); account ID, when present, is exactly 12 digits; resource may contain '/' and ':'."
+  },
+  {
+    "task": "Write a regular expression that extracts the metrics from an AWS Lambda REPORT log line, e.g. \"REPORT RequestId: 8f507cfc-1d2e-4697-b07a-ac58fc914c95\tDuration: 3.18 ms\tBilled Duration: 4 ms\tMemory Size: 128 MB\tMax Memory Used: 75 MB\".",
+    "format": "regex",
+    "solution_criteria": "Anchored at both ends; captures request ID, duration, billed duration, memory size, max memory used and init duration as named groups; durations may be decimal; the 'Init Duration: N ms' field is optional because Lambda only adds it on cold starts, so lines with and without it both match."
+  },
+  {
+    "task": "Write a Python function that returns True if a string is a valid name for a new S3 general purpose bucket.",
+    "format": "python",
+    "solution_criteria": "Enforces AWS's documented rules: 3-63 characters; only lowercase letters, digits, dots and hyphens; begins and ends with a letter or digit; no two adjacent dots; not formatted as an IP address (e.g. 192.168.5.4); does not start with 'xn--' or 'sthree-'; does not end with '-s3alias' or '--ol-s3'. Must not reject names these rules allow (e.g. consecutive hyphens are allowed)."
+  },
+  {
+    "task": "Write a Python function that returns True if a string is a valid IAM role name.",
+    "format": "python",
+    "solution_criteria": "Enforces AWS's documented rules: 1-64 characters; only letters, digits and the characters + = , . @ _ - are allowed. Must not reject names these rules allow (e.g. names may start with a digit or any allowed symbol)."
+  },
+  {
+    "task": "Create the JSON configuration for an AWS Lambda function (the Configuration block of a CreateFunction request) running Python 3.12 with 256 MB of memory, a 30 second timeout, and environment variables DB_PASSWORD and STAGE.",
+    "format": "json",
+    "solution_criteria": "Uses Lambda's exact field names and units: Runtime \"python3.12\", MemorySize 256 (MB, integer), Timeout 30 (seconds, integer), Environment.Variables containing DB_PASSWORD and STAGE; the secret DB_PASSWORD value is an explicit placeholder (not an empty string and not a realistic-looking password)."
+  }
+]

@@ -42,8 +42,8 @@ Both notebooks are built as live demos: you pick a prompt version, run the eval,
 grader's weaknesses, and write the next version from that evidence. Each has a `DEMO FLOW`
 cell at the bottom describing the run order.
 
-- **10_prompt_eval.ipynb** — A hand-rolled eval harness over AWS coding tasks. Claude generates the dataset (`dataset-aws.json`), each test case is scored twice — once by a model grader returning strengths/weaknesses/score as JSON, once by a syntax validator (`json.loads` / `ast.parse` / `re.compile`) — and the two halves are averaged. Writes a Markdown report per prompt version and prints a side-by-side comparison of every version run so far.
-- **11_prompt-engineering.ipynb** — Five prompt versions of a meal-planning task, each adding exactly one technique on top of the last (baseline → clear and direct → guidance & steps → XML structure → example), so every score delta is attributable. Uses a `PromptEvaluator` class that generates test cases (`dataset-athlete.json`), grades them concurrently against fixed `extra_criteria`, and renders an HTML report.
+- **10_prompt_eval.ipynb** — A hand-rolled eval harness over AWS coding tasks. Claude generates the dataset (`dataset/dataset-aws.json`), each test case is scored twice — once by a model grader returning strengths/weaknesses/score as JSON, once by a syntax validator (`json.loads` / `ast.parse` / `re.compile`) — and the two halves are averaged. Writes a Markdown report per prompt version and prints a side-by-side comparison of every version run so far.
+- **11_prompt-engineering.ipynb** — Five prompt versions of a meal-planning task, each adding exactly one technique on top of the last (baseline → clear and direct → guidance & steps → XML structure → example), so every score delta is attributable. Uses a `PromptEvaluator` class that generates test cases (`dataset/dataset-athlete.json`), grades them concurrently against fixed `extra_criteria`, and renders an HTML report.
 
 ### Tool use
 
@@ -55,15 +55,15 @@ cell at the bottom describing the run order.
 
 | Path | Used by |
 | --- | --- |
-| `dataset-aws.json` | `10` — generated eval dataset of AWS Python/JSON/regex tasks |
-| `dataset-athlete.json` | `11` — generated eval dataset of athlete meal-planning scenarios |
-| `prompt-eval-results-v1.md`, `prompt-eval-results-v2.md` | Written by `10` — one report per prompt version |
+| `dataset/dataset-aws.json` | `10` — generated eval dataset of AWS Python/JSON/regex tasks |
+| `dataset/dataset-athlete.json` | `11` — generated eval dataset of athlete meal-planning scenarios |
+| `out/prompt-eval-results-v1.md`, `out/prompt-eval-results-v2.md` | Written by `10` — one report per prompt version |
 
-Notebook `11` also writes `output-<version>.json` / `output-<version>.html` reports; those are
+Notebook `11` also writes `out/output-<version>.json` / `out/output-<version>.html` reports; those are
 generated artifacts and are not checked in.
 
 ## Notes
 
 - All notebooks use `claude-haiku-4-5`.
-- The eval notebooks pin `temperature=0` (`10`) and use assistant prefill with `stop_sequences`, so score changes come from the prompt rather than sampling noise. Both features are Haiku 4.5-era; on `claude-sonnet-5` / `claude-opus-5` they return a 400, and the portable replacement is structured outputs (`client.messages.parse`).
+- The eval notebooks pin `temperature=0` and use assistant prefill with `stop_sequences`, so score changes come from the prompt rather than sampling noise (`10` also takes the median of 3 grades per case). Both features are Haiku 4.5-era; on `claude-sonnet-5` / `claude-opus-5` they return a 400, and the portable replacement is structured outputs (`client.messages.parse`).
 - Don't regenerate a dataset mid-demo — the versions would no longer be compared on the same test cases. The dataset-generation cells in `10` and `11` are marked accordingly.
