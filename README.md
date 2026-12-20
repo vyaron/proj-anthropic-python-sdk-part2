@@ -64,6 +64,6 @@ generated artifacts and are not checked in.
 
 ## Notes
 
-- All notebooks use `claude-haiku-4-5`.
-- The eval notebooks pin `temperature=0` and use assistant prefill with `stop_sequences`, so score changes come from the prompt rather than sampling noise (`10` also takes the median of 3 grades per case). Both features are Haiku 4.5-era; on `claude-sonnet-5` / `claude-opus-5` they return a 400, and the portable replacement is structured outputs (`client.messages.parse`).
+- All notebooks use `claude-haiku-5-5`.
+- The eval notebooks get JSON from structured outputs (`output_config.format` with a JSON schema, via `chat(schema=...)`) and strip any code fence from the solver's reply. Haiku 5.5, like every current model, rejects assistant prefill and an explicit `temperature` with a 400, so runs are no longer pinned to temperature 0 - read averages and directions, not single cells. The MEASURED tables in the notebooks were recorded on Haiku 4.5.
 - Don't regenerate a dataset mid-demo — the versions would no longer be compared on the same test cases. The dataset-generation cells in `10` and `11` are marked accordingly.
